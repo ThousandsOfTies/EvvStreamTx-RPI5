@@ -1,5 +1,30 @@
-# GarStreamTx-RPI5
+# EvvStreamTx-RPI5
 
+## Embedded Workbench
+
+This Product is based on [`GarStreamTx-RPI5`](https://github.com/ThousandsOfTies/GarStreamTx-RPI5).
+`product.json` pins the existing application, board and shared tools through
+Git submodules. The Product keeps the board profile and wiring used by the
+original deployment and simulation tools.
+
+Clone with submodules and install the Embedded Workbench Python package.
+From the Product root, use:
+
+```sh
+git submodule update --init --recursive
+evv product validate
+evv product build
+evv product build --for simulation
+```
+
+Run shell build hooks from Linux or WSL.
+
+The target and simulator builds write to `artifacts/evv/target` and
+`artifacts/evv/simulation`, respectively.
+
+These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
+
+## GarStreamTx-RPI5
 アプリ・共通ツール・基板情報をsubmoduleで組み合わせる構成は
 [product.json](product.json)と[構成説明](docs/COMPOSITION.md)を参照してください。
 この整理は`refactor/board-composition`ブランチにあります。

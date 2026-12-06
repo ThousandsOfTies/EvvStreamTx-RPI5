@@ -45,5 +45,9 @@
   "payload": [
     {"component": "application", "include": ["*.py", "requirements.txt"]},
     {"component": "tools", "include": ["targets/linux-device/runtime/gpio-input/python/gar_gpio_debounce.py"]}
-  ]
+  ],
+  "evv": {
+    "target_build": "scripts/evv-build-target.sh",
+    "simulation_build": "scripts/evv-build-simulation.sh"
+  }
 }
