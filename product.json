@@ -48,6 +48,11 @@
   ],
   "evv": {
     "target_build": "scripts/evv-build-target.sh",
-    "simulation_build": "scripts/evv-build-simulation.sh"
+    "simulation_build": ["tools/evv-sim.py", "build"],
+    "simulator": {
+      "run": ["tools/evv-sim.py", "run"],
+      "health_url": "http://127.0.0.1:8796/api/metrics/gar-stream-tx",
+      "test": ["tools/evv-sim.py", "test"]
+    }
   }
 }

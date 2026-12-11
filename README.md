@@ -17,6 +17,12 @@ evv product build
 evv product build --for simulation
 ```
 
+ARM64 Linux / WSL でビルドすると、`artifacts/evv/simulation/` に成果物ができます。
+`gpio-sim` と CUSE が使えるゲストで、root の `evv product sim start` から
+[ローカル WebPanel](http://127.0.0.1:8796/) を開きます。確認は `evv product sim test`、
+終了は `evv product sim stop` です。App のネットワークは試験用のループバックに閉じます。
+カメラの代わりに App が持つ GStreamer テストパターンを使用します。
+
 Run shell build hooks from Linux or WSL.
 
 The target and simulator builds write to `artifacts/evv/target` and
