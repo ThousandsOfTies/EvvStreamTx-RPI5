@@ -2,7 +2,6 @@
 
 ## Embedded Workbench
 
-This Product is based on [`GarStreamTx-RPI5`](https://github.com/ThousandsOfTies/GarStreamTx-RPI5).
 `product.json` pins the existing application, board and shared tools through
 Git submodules. The Product keeps the board profile and wiring used by the
 original deployment and simulation tools.
@@ -30,14 +29,14 @@ The target and simulator builds write to `artifacts/evv/target` and
 
 These build commands produce local artifacts. See the original Product instructions below for environment prerequisites and deployment.
 
-## GarStreamTx-RPI5
+## EvvStreamTx-RPI5
 アプリ・共通ツール・基板情報をsubmoduleで組み合わせる構成は
 [product.json](product.json)と[構成説明](docs/COMPOSITION.md)を参照してください。
-この整理は`refactor/board-composition`ブランチにあります。
-基板情報の共通repoは[gar-board-raspberry-pi-5](https://github.com/ThousandsOfTies/gar-board-raspberry-pi-5)です。
+この整理は`main`ブランチにあります。
+基板情報の共通repoは[evv-board-raspberry-pi-5](https://github.com/ThousandsOfTies/evv-board-raspberry-pi-5)です。
 `python tools/product.py describe`で、実際の構成と固定コミットを確認できます。
 
-`GarStreamTx`（`gar-stream-tx`）applicationと `raspberry-pi-5` 物理targetを固定した
+`EvvStreamTx-RPI5`（`evv-app-stream-tx`）applicationと `raspberry-pi-5` 物理targetを固定した
 独立Product repositoryです。Codespaces/devcontainer設定、Product固有hardware、build
 hook、固定artifact契約を同じrepositoryで管理します。別の物理targetは別Product
 repositoryとして作成します。
@@ -45,7 +44,7 @@ repositoryとして作成します。
 ## Layout
 
 ```text
-GarStreamTx-RPI5/
+EvvStreamTx-RPI5/
   .devcontainer/
   config/
     common.env
@@ -102,8 +101,8 @@ GaplessAgentRuntime です。製品 branch で simulation build が必要な場�
 `scripts/product-sim-build.sh.example` を `scripts/product-sim-build.sh` にコピーして
 アプリ固有の build コマンドを定義してください。GAR はその script を呼び出します。
 
-通常、製品 branch はアプリを `sources/<app>`、共有 simulation asset を
-`sources/gar-tools` に submodule として持ちます。template の `GAR_SIM_APP_DIR` と
+通常、製品 branch はアプリを `repos/app`、共有 simulation asset を
+`repos/tools` に submodule として持ちます。template の `GAR_SIM_APP_DIR` と
 `GAR_TOOLS_DIR` はその配置を参照し、アプリ側の command には
 `GAR_TOOLS_ROOT` として後者を渡せます。
 
@@ -172,7 +171,7 @@ scripts/product-artifacts.sh
 scripts/product-clean.sh
 scripts/product-sim-build.sh
 scripts/product-target-build.sh
-sources/* submodules
+repos/* submodules
 AGENTS.md
 ```
 
@@ -213,11 +212,11 @@ Artifact manifest は製品固有の定義です。
 PlatformIO は Python 仮想環境 `~/.venvs/platformio` にインストールされ、
 `~/.bashrc` に PATH が追加されます。
 
-## GarStreamTx simulation
+## EvvStreamTx-RPI5 simulation
 
 ブラウザの PC カメラは Web Panel から Bridge へ JPEG フレームとして入り、Bridge が
 GStreamer と `v4l2loopback` を使って `/dev/video0` に YUY2 形式で書き込みます。
-GarStreamTx のsimulation panelは、実機で使うOV3660と同じネイティブ
+EvvStreamTx-RPI5 のsimulation panelは、実機で使うOV3660と同じネイティブ
 `2048x1536@30fps` の入力を要求し、ブラウザからは15fpsで供給します。Bridge は足りない
 frameを複製してV4L2の30fps契約を保ちます。したがってTXのProfileは実機と同じく、
 このネイティブ入力を `320x240` / `640x480` / `1024x768` / `2048x1536` のRTP出力へ
@@ -232,7 +231,7 @@ USB UVC カメラを接続し、カメラ固有の caps と I/O mode を環境�
 `GAR_CAMERA_CAPS` / `GAR_CAMERA_IO_MODE` で指定します。アプリとネットワーク経路は
 シミュレータ・実機で共通です。
 
-Panel は製品専用の電子部品タグを持たず、`gar-tools` の共通 Web Component
+Panel は製品専用の電子部品タグを持たず、`evv-tools` の共通 Web Component
 `<gar-camera-input>`、`<gar-display>`、`<gar-rotary>`、
 `<gar-connection-status>`を配置します。Linux Bridge の `/ws` メッセージを
 これらへ接続する変換だけを `panel/studio.js` に置き、共通部品は Bridge の
@@ -279,11 +278,11 @@ RXが自動検出し、network越しではRX側のdiscovery peer設定からTX�
 Product固有のRaspberry Pi 5配線・割当は`hardware/`に置きます。旧RV1106構成は
 独立した`GarStreamTx-RV1106` repositoryへ分離しました。toolchain、USB/SSH
 bring-up、device providerなど再利用可能な
-Target Pack資産だけを`gar-tools`に残します。
+Target Pack資産だけを`evv-tools`に残します。
 
 ## Fixed application / target
 
-Application契約は`sources/gar-stream-tx/app.json`、固定artifact契約は
+Application契約は`repos/app/app.json`、固定artifact契約は
 `config/artifact.json`、実機package実装は`scripts/target/package.sh`が所有します。
 `scripts/product-target-build.sh`はRaspberry Pi 5固定のGAR入口です。
 

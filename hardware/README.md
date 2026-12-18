@@ -1,9 +1,9 @@
-# GarStreamTx: Raspberry Pi 5 実機配線
+# EvvStreamTx-RPI5: Raspberry Pi 5 実機配線
 
-この `hardware/` は GarStreamTx の実機とシミュレータで共有する論理 I/F 定義です。
+この `hardware/` は EvvStreamTx-RPI5 の実機とシミュレータで共有する論理 I/F 定義です。
 GPIO/SPIの実行設定はこのCSVが正本です。`product.json`の対応表から
 起動時の`GAR_*`環境へ渡すため、起動scriptへ番号を再記述しません。
-基板の資源表は`sources/board-raspberry-pi-5`で共有します。
+基板の資源表は`repos/board`で共有します。
 [構成説明](../docs/COMPOSITION.md)に生成物と役割をまとめています。
 
 ## 要件・Target capability・binding
@@ -66,7 +66,7 @@ GAR_CAMERA_DEVICE=/dev/video0
 GAR_ENC_CLK_GPIO=17
 GAR_ENC_DT_GPIO=27
 GAR_ENC_SW_GPIO=22
-GAR_STREAM_SOURCE_NAME=GarStreamTx
+GAR_STREAM_SOURCE_NAME=EvvStreamTx-RPI5
 GAR_STREAM_DISCOVERY_PORT=5601
 GAR_LOCAL_DISPLAY=1
 GAR_LCD_DC_GPIO=23

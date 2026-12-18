@@ -32,13 +32,13 @@ class ProductAssetOwnershipTests(unittest.TestCase):
         self.assertIn("<gar-connection-status", panel)
         self.assertFalse((ROOT / "panel" / "components" / "video-transmitter.js").exists())
 
-        shared_root = ROOT / "sources" / "gar-tools" / "web-simulator" / "components"
+        shared_root = ROOT / "repos" / "tools" / "web-simulator" / "components"
         for name in ("camera-input.mjs", "connection-status.mjs", "display.mjs", "framebuffer.mjs", "rotary.mjs"):
             with self.subTest(shared_component=name):
                 self.assertTrue((shared_root / name).is_file())
 
         bridge = (
-            ROOT / "sources" / "gar-tools" / "targets" / "linux-device"
+            ROOT / "repos" / "tools" / "targets" / "linux-device"
             / "runtime" / "web-bridge" / "bridge.py"
         ).read_text(encoding="utf-8")
         self.assertIn('"gar-components/"', bridge)

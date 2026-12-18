@@ -1,4 +1,4 @@
-# GarStreamTx Raspberry Pi 5 target
+# EvvStreamTx-RPI5 Raspberry Pi 5 target
 
 `package.sh`は既存GAR hookから共通compositionへの薄い接続です。
 アプリ・設定・配布先は`product.json`、基板/OS資源は独立した基板submoduleが所有します。

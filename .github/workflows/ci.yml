@@ -1,4 +1,4 @@
-name: GarStreamTx CI
+name: EvvStreamTx CI
 
 on:
   pull_request:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Checkout GarStreamTx parent and pinned children
+      - name: Checkout EvvStreamTx parent and pinned children
         uses: actions/checkout@v7
         with:
           submodules: recursive
@@ -28,7 +28,7 @@ jobs:
       - name: Checkout shared GarStream system/scenario owner
         uses: actions/checkout@v7
         with:
-          repository: ThousandsOfTies/GarStreamRx
+          repository: ThousandsOfTies/EvvStreamRx-Lyra
           ref: main
           path: _rx-system
           persist-credentials: false

@@ -1,9 +1,9 @@
-[submodule "sources/gar-stream-tx"]
-	path = sources/gar-stream-tx
-	url = https://github.com/ThousandsOfTies/gar-stream-tx
-[submodule "sources/gar-tools"]
-	path = sources/gar-tools
-	url = https://github.com/ThousandsOfTies/gar-tools
-[submodule "sources/board-raspberry-pi-5"]
-	path = sources/board-raspberry-pi-5
-	url = https://github.com/ThousandsOfTies/gar-board-raspberry-pi-5.git
+[submodule "repos/app"]
+	path = repos/app
+	url = https://github.com/ThousandsOfTies/evv-app-stream-tx
+[submodule "repos/tools"]
+	path = repos/tools
+	url = https://github.com/ThousandsOfTies/evv-tools
+[submodule "repos/board"]
+	path = repos/board
+	url = https://github.com/ThousandsOfTies/evv-board-raspberry-pi-5.git

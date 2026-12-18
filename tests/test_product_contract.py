@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ProductContractTests(unittest.TestCase):
     def test_fixed_product_target_and_artifact(self) -> None:
-        app = json.loads(next((ROOT / "sources").glob("*/app.json")).read_text(encoding="utf-8"))
+        app = json.loads(next((ROOT / "repos").glob("*/app.json")).read_text(encoding="utf-8"))
         artifact = json.loads((ROOT / "config/artifact.json").read_text(encoding="utf-8"))
         self.assertEqual("gar-stream-tx", app["id"])
         self.assertEqual("raspberry-pi-5", artifact["target"])

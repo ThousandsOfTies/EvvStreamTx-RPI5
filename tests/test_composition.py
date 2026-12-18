@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'sources/gar-tools/composition'))
+sys.path.insert(0, str(ROOT / 'repos/tools/composition'))
 from product import Product
 from python_app import environment, package
 
@@ -35,15 +35,15 @@ class CompositionTests(unittest.TestCase):
             copied = Path(temporary)
             shutil.copyfile(ROOT / 'product.json', copied / 'product.json')
             shutil.copytree(ROOT / 'hardware', copied / 'hardware')
-            app_copy = copied / 'sources/gar-stream-tx'
+            app_copy = copied / 'repos/app'
             app_copy.mkdir(parents=True)
-            for source in (ROOT / 'sources/gar-stream-tx').glob('*.py'):
+            for source in (ROOT / 'repos/app').glob('*.py'):
                 shutil.copyfile(source, app_copy / source.name)
-            shutil.copyfile(ROOT / 'sources/gar-stream-tx/requirements.txt', app_copy / 'requirements.txt')
-            helper = 'sources/gar-tools/targets/linux-device/runtime/gpio-input/python/gar_gpio_debounce.py'
+            shutil.copyfile(ROOT / 'repos/app/requirements.txt', app_copy / 'requirements.txt')
+            helper = 'repos/tools/targets/linux-device/runtime/gpio-input/python/gar_gpio_debounce.py'
             (copied / helper).parent.mkdir(parents=True)
             shutil.copyfile(ROOT / helper, copied / helper)
-            shutil.copytree(ROOT / 'sources/board-raspberry-pi-5', copied / 'sources/board-raspberry-pi-5',
+            shutil.copytree(ROOT / 'repos/board', copied / 'repos/board',
                             ignore=shutil.ignore_patterns('.git', '__pycache__'))
             output = package(Product(copied), 'artifacts/bundle')
             manifest = json.loads((output / 'artifact.json').read_text(encoding='utf-8'))
@@ -51,7 +51,7 @@ class CompositionTests(unittest.TestCase):
             self.assertEqual(old_contract['deploy'], manifest['deploy'])
             self.assertEqual(old_contract['target'], manifest['target'])
             app = output / 'files/gar-stream-tx'
-            for source in (ROOT / 'sources/gar-stream-tx').glob('*.py'):
+            for source in (ROOT / 'repos/app').glob('*.py'):
                 self.assertEqual(source.read_bytes(), (app / source.name).read_bytes())
             self.assertTrue((app / 'gar_gpio_debounce.py').is_file())
             self.assertFalse(any(path.name in ('.env', 'config.json', '__pycache__') for path in output.rglob('*')))

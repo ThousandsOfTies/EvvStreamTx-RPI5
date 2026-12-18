@@ -24,7 +24,7 @@ class ProductBuildHookTests(unittest.TestCase):
         )
 
     def test_network_pipeline_forces_rtp_jpeg_compatible_format(self) -> None:
-        source = (REPOSITORY_ROOT / "sources/gar-stream-tx/camera_tx.py").read_text(
+        source = (REPOSITORY_ROOT / "repos/app/camera_tx.py").read_text(
             encoding="utf-8"
         )
 
@@ -33,7 +33,7 @@ class ProductBuildHookTests(unittest.TestCase):
     def test_local_menu_uses_a_legible_outlined_normal_font_and_jpeg_quality_control(
         self,
     ) -> None:
-        source = (REPOSITORY_ROOT / "sources/gar-stream-tx/camera_tx.py").read_text(
+        source = (REPOSITORY_ROOT / "repos/app/camera_tx.py").read_text(
             encoding="utf-8"
         )
 
@@ -51,20 +51,20 @@ class ProductBuildHookTests(unittest.TestCase):
             shutil.copyfile(REPOSITORY_ROOT / 'product.json', root / 'product.json')
             shutil.copytree(REPOSITORY_ROOT / 'tools', root / 'tools')
             shutil.copytree(REPOSITORY_ROOT / 'hardware', root / 'hardware')
-            (root / "sources/gar-stream-tx").mkdir(parents=True)
-            (root / "sources/gar-tools/targets/linux-device/runtime").mkdir(
+            (root / "repos/app").mkdir(parents=True)
+            (root / "repos/tools/targets/linux-device/runtime").mkdir(
                 parents=True
             )
-            shutil.copytree(REPOSITORY_ROOT / 'sources/gar-tools/composition', root / 'sources/gar-tools/composition',
+            shutil.copytree(REPOSITORY_ROOT / 'repos/tools/composition', root / 'repos/tools/composition',
                             ignore=shutil.ignore_patterns('__pycache__'))
             helper = 'targets/linux-device/runtime/gpio-input/python/gar_gpio_debounce.py'
-            (root / 'sources/gar-tools' / helper).parent.mkdir(parents=True)
-            shutil.copyfile(REPOSITORY_ROOT / 'sources/gar-tools' / helper, root / 'sources/gar-tools' / helper)
-            shutil.copytree(REPOSITORY_ROOT / 'sources/board-raspberry-pi-5', root / 'sources/board-raspberry-pi-5',
+            (root / 'repos/tools' / helper).parent.mkdir(parents=True)
+            shutil.copyfile(REPOSITORY_ROOT / 'repos/tools' / helper, root / 'repos/tools' / helper)
+            shutil.copytree(REPOSITORY_ROOT / 'repos/board', root / 'repos/board',
                             ignore=shutil.ignore_patterns('.git', '__pycache__'))
             (root / "panel").mkdir()
-            (root / "sources/gar-stream-tx/camera_tx.py").touch()
-            (root / "sources/gar-stream-tx/requirements.txt").touch()
+            (root / "repos/app/camera_tx.py").touch()
+            (root / "repos/app/requirements.txt").touch()
 
             result = subprocess.run(
                 ["bash", str(root / "scripts/product-sim-build.sh")],

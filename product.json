@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "gar-stream-tx-rpi5",
   "components": {
-    "application": "sources/gar-stream-tx",
-    "tools": "sources/gar-tools",
-    "board": "sources/board-raspberry-pi-5"
+    "application": "repos/app",
+    "tools": "repos/tools",
+    "board": "repos/board"
   },
   "board_profile": "raspberry-pi-os-arm64",
   "hardware": {

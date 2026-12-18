@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Product artifact selection; build and launch generation live in gar-tools.
+# Product artifact selection; build and launch generation live in evv-tools.
 set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [[ -f "${repo_root}/config/product.env" ]]; then
