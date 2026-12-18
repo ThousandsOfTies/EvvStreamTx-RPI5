@@ -5,7 +5,7 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 if [[ -f "${repo_root}/config/product.env" ]]; then
   source "${repo_root}/config/product.env"
 fi
-output="${GAR_TARGET_ARTIFACT_ROOT:-artifacts/from-codespace}"
+output="${EVV_TARGET_ARTIFACT_ROOT:-artifacts/from-codespace}"
 if [[ "$#" -eq 1 && "$1" == clean ]]; then
   exec python3 "${repo_root}/tools/product.py" clean --output "$output"
 fi

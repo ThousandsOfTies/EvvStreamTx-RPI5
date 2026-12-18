@@ -14,12 +14,12 @@ fi
 
 app_dir="$(python3 "${repo_root}/tools/product.py" component application)"
 tools_dir="$(python3 "${repo_root}/tools/product.py" component tools)"
-target="${GAR_SIM_TARGET:-linux-device}"
-artifact_root="${repo_root}/${GAR_SIM_ARTIFACT_ROOT:-artifacts/from-codespace}"
+target="${EVV_SIM_TARGET:-linux-device}"
+artifact_root="${repo_root}/${EVV_SIM_ARTIFACT_ROOT:-artifacts/from-codespace}"
 artifact_dir="${artifact_root}/files/gar-stream-tx"
 panel_dir="${artifact_root}/files/panel"
 panel_dest="/usr/local/share/gar/panels/gar-stream-tx"
-deploy_dest="${GAR_SIM_ARTIFACT_DEST:-/usr/local/lib/gar/apps/gar-stream-tx}"
+deploy_dest="${EVV_SIM_ARTIFACT_DEST:-/usr/local/lib/gar/apps/gar-stream-tx}"
 service_file="${artifact_root}/files/gar-sim-app.service"
 service_dest="/etc/systemd/system/gar-sim-app.service"
 

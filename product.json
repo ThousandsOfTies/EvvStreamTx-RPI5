@@ -20,26 +20,26 @@
     "environment": {
       "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUNBUFFERED": "1",
       "GAR_CAMERA_DEVICE": "/dev/video0", "GAR_CAMERA_WIDTH": "2048", "GAR_CAMERA_HEIGHT": "1536",
-      "GAR_CAMERA_FPS": "30", "GAR_CAMERA_CAPS": "image/jpeg", "GAR_CAMERA_IO_MODE": "auto",
-      "GAR_LOCAL_DISPLAY": "1", "GAR_STREAM_SOURCE_NAME": "GarStreamTx", "GAR_STREAM_DISCOVERY_PORT": "5601"
+      "GAR_CAMERA_FPS": "30", "EVV_CAMERA_CAPS": "image/jpeg", "EVV_CAMERA_IO_MODE": "auto",
+      "EVV_LOCAL_DISPLAY": "1", "EVV_STREAM_SOURCE_NAME": "GarStreamTx", "EVV_STREAM_DISCOVERY_PORT": "5601"
     },
     "hardware_environment": {
-      "GAR_GPIO_CHIP": {"table": "gpio", "name": "encoder_a", "field": "chip"},
-      "GAR_ENC_CLK_GPIO": {"table": "gpio", "name": "encoder_a", "field": "line"},
-      "GAR_ENC_DT_GPIO": {"table": "gpio", "name": "encoder_b", "field": "line"},
-      "GAR_ENC_SW_GPIO": {"table": "gpio", "name": "encoder_sw", "field": "line"},
-      "GAR_ENC_DEBOUNCE_US": {"table": "gpio", "name": "encoder_a", "field": "debounce_us"},
-      "GAR_LCD_DC_GPIO": {"table": "gpio", "name": "lcd_dc", "field": "line"},
-      "GAR_LCD_RST_GPIO": {"table": "gpio", "name": "lcd_rst", "field": "line"},
-      "GAR_LCD_SPI_BUS": {"table": "spi", "name": "ili9341_lcd", "field": "bus"},
-      "GAR_LCD_SPI_DEVICE": {"table": "spi", "name": "ili9341_lcd", "field": "chip_select"},
-      "GAR_LCD_SPI_MAX_HZ": {"table": "spi", "name": "ili9341_lcd", "field": "max_speed_hz"}
+      "EVV_GPIO_CHIP": {"table": "gpio", "name": "encoder_a", "field": "chip"},
+      "EVV_ENC_CLK_GPIO": {"table": "gpio", "name": "encoder_a", "field": "line"},
+      "EVV_ENC_DT_GPIO": {"table": "gpio", "name": "encoder_b", "field": "line"},
+      "EVV_ENC_SW_GPIO": {"table": "gpio", "name": "encoder_sw", "field": "line"},
+      "EVV_ENC_DEBOUNCE_US": {"table": "gpio", "name": "encoder_a", "field": "debounce_us"},
+      "EVV_LCD_DC_GPIO": {"table": "gpio", "name": "lcd_dc", "field": "line"},
+      "EVV_LCD_RST_GPIO": {"table": "gpio", "name": "lcd_rst", "field": "line"},
+      "EVV_LCD_SPI_BUS": {"table": "spi", "name": "ili9341_lcd", "field": "bus"},
+      "EVV_LCD_SPI_DEVICE": {"table": "spi", "name": "ili9341_lcd", "field": "chip_select"},
+      "EVV_LCD_SPI_MAX_HZ": {"table": "spi", "name": "ili9341_lcd", "field": "max_speed_hz"}
     }
   },
   "simulation": {"environment": {
-    "GAR_CAMERA_CAPS": "video/x-raw,format=YUY2", "GAR_CAMERA_IO_MODE": "mmap",
-    "GAR_CAMERA_TEST_PATTERN": "1", "GAR_STREAM_SOURCE_ID": "gar-stream-tx-sim",
-    "GAR_STREAM_METRICS_PATH": "/run/gar/metrics/gar-stream-tx.json"
+    "EVV_CAMERA_CAPS": "video/x-raw,format=YUY2", "EVV_CAMERA_IO_MODE": "mmap",
+    "EVV_CAMERA_TEST_PATTERN": "1", "EVV_STREAM_SOURCE_ID": "gar-stream-tx-sim",
+    "EVV_STREAM_METRICS_PATH": "/run/gar/metrics/gar-stream-tx.json"
   }},
   "deployment": {"manager": "gar-target", "application_id": "gar-stream-tx"},
   "payload": [

@@ -61,25 +61,25 @@ TXはUDP 5601でSource広告を行い、RXの送信要求元へ映像を返す�
 `gar target deploy`では上書きされません。
 
 ```bash
-GAR_GPIO_CHIP=/dev/gpiochip0
+EVV_GPIO_CHIP=/dev/gpiochip0
 GAR_CAMERA_DEVICE=/dev/video0
-GAR_ENC_CLK_GPIO=17
-GAR_ENC_DT_GPIO=27
-GAR_ENC_SW_GPIO=22
-GAR_STREAM_SOURCE_NAME=EvvStreamTx-RPI5
-GAR_STREAM_DISCOVERY_PORT=5601
-GAR_LOCAL_DISPLAY=1
-GAR_LCD_DC_GPIO=23
-GAR_LCD_RST_GPIO=24
+EVV_ENC_CLK_GPIO=17
+EVV_ENC_DT_GPIO=27
+EVV_ENC_SW_GPIO=22
+EVV_STREAM_SOURCE_NAME=EvvStreamTx-RPI5
+EVV_STREAM_DISCOVERY_PORT=5601
+EVV_LOCAL_DISPLAY=1
+EVV_LCD_DC_GPIO=23
+EVV_LCD_RST_GPIO=24
 ```
 
 カメラの実際の native mode に合わせて、必要なら `GAR_CAMERA_WIDTH`、
-`GAR_CAMERA_HEIGHT`、`GAR_CAMERA_FPS`、`GAR_CAMERA_CAPS`、`GAR_CAMERA_IO_MODE` も設定します。
+`GAR_CAMERA_HEIGHT`、`GAR_CAMERA_FPS`、`EVV_CAMERA_CAPS`、`EVV_CAMERA_IO_MODE` も設定します。
 このRaspberry Pi 5実機で認識したUVCカメラはMJPEG 2048x1536@30fpsを広告するため、
 実機entry pointのcapture既定値は30fpsです。配信Profileは`videorate`後の15fps固定であり、
 カメラcapture値とは独立しています。
 Raspberry Pi 5ではBCM番号を旧sysfsのglobal GPIO番号として扱わず、
-`GAR_GPIO_CHIP=/dev/gpiochip0`と各line番号の組でcharacter device APIを使用します。
+`EVV_GPIO_CHIP=/dev/gpiochip0`と各line番号の組でcharacter device APIを使用します。
 
 実機は`raspberry-pi-5` Target recipeで準備し、共通
 `gar-app@gar-stream-tx.service`から非rootの`gar`accountとして起動します。
@@ -88,7 +88,7 @@ Panelは実機へ導入しません。
 
 ## KY-040の初期化パラメーター
 
-物理ターゲットの起動処理は`GAR_ENC_DEBOUNCE_US=1000`（要求値1ミリ秒）を初期値とします。
+物理ターゲットの起動処理は`EVV_ENC_DEBOUNCE_US=1000`（要求値1ミリ秒）を初期値とします。
 環境変数で機種ごとに変更でき、0で無効にできます。シミュレータは明示的に0を指定します。
 値はCLK・DT・SWのGPIO入力に渡し、アプリのクリック数や番号判定の規則は変更しません。
 この初期値の実機確認済み対象は別ProductのLyra Zero Wです。このProductの物理ボードでは

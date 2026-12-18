@@ -47,8 +47,8 @@ def run():
                        binaries=OUTPUT / "devices", port=endpoint(HEALTH).port) as sim:
         sim.start_bridge(OUTPUT / "files/panel")
         sim.start_stubs()
-        env.update(GAR_GPIO_CHIP=str(sim.chip), GAR_CAMERA_TEST_PATTERN="1",
-                   GAR_STREAM_METRICS_PATH=str(sim.directory / "gar-stream-tx.json"))
+        env.update(EVV_GPIO_CHIP=str(sim.chip), EVV_CAMERA_TEST_PATTERN="1",
+                   EVV_STREAM_METRICS_PATH=str(sim.directory / "gar-stream-tx.json"))
         sim.launch(with_loopback_network([sys.executable, str(entrypoint)]), env=env)
         sim.wait()
 

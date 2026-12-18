@@ -19,16 +19,16 @@ class CompositionTests(unittest.TestCase):
         binding = json.loads((ROOT / 'hardware/binding.json').read_text(encoding='utf-8'))
         lines = {row['requirement']: row['line'] for row in binding['mappings'] if 'line' in row}
         values = environment(product)
-        for key, requirement in {'GAR_ENC_CLK_GPIO': 'encoder-a', 'GAR_ENC_DT_GPIO': 'encoder-b',
-                                 'GAR_ENC_SW_GPIO': 'encoder-switch', 'GAR_LCD_DC_GPIO': 'lcd-dc',
-                                 'GAR_LCD_RST_GPIO': 'lcd-rst'}.items():
+        for key, requirement in {'EVV_ENC_CLK_GPIO': 'encoder-a', 'EVV_ENC_DT_GPIO': 'encoder-b',
+                                 'EVV_ENC_SW_GPIO': 'encoder-switch', 'EVV_LCD_DC_GPIO': 'lcd-dc',
+                                 'EVV_LCD_RST_GPIO': 'lcd-rst'}.items():
             self.assertEqual(str(lines[requirement]), values[key])
-        self.assertEqual('24000000', values['GAR_LCD_SPI_MAX_HZ'])
-        self.assertEqual('1000', values['GAR_ENC_DEBOUNCE_US'])
+        self.assertEqual('24000000', values['EVV_LCD_SPI_MAX_HZ'])
+        self.assertEqual('1000', values['EVV_ENC_DEBOUNCE_US'])
         simulated = environment(product, 'simulation')
-        self.assertEqual('0', simulated['GAR_ENC_DEBOUNCE_US'])
-        self.assertEqual('video/x-raw,format=YUY2', simulated['GAR_CAMERA_CAPS'])
-        self.assertEqual(values['GAR_LCD_SPI_MAX_HZ'], simulated['GAR_LCD_SPI_MAX_HZ'])
+        self.assertEqual('0', simulated['EVV_ENC_DEBOUNCE_US'])
+        self.assertEqual('video/x-raw,format=YUY2', simulated['EVV_CAMERA_CAPS'])
+        self.assertEqual(values['EVV_LCD_SPI_MAX_HZ'], simulated['EVV_LCD_SPI_MAX_HZ'])
 
     def test_physical_package_preserves_gar_layout_and_actual_application_sources(self):
         with tempfile.TemporaryDirectory() as temporary:

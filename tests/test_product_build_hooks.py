@@ -71,7 +71,7 @@ class ProductBuildHookTests(unittest.TestCase):
                 cwd=root,
                 text=True,
                 capture_output=True,
-                env={**os.environ, "GAR_STREAM_DISCOVERY_PEERS": "192.0.2.10"},
+                env={**os.environ, "EVV_STREAM_DISCOVERY_PEERS": "192.0.2.10"},
                 check=False,
             )
 
@@ -83,19 +83,19 @@ class ProductBuildHookTests(unittest.TestCase):
             self.assertIn(environment_file, service)
             self.assertGreater(
                 service.index(environment_file),
-                service.index("Environment=GAR_STREAM_DISCOVERY_PORT=5601"),
+                service.index("Environment=EVV_STREAM_DISCOVERY_PORT=5601"),
                 "the GAR topology port must override the static fallback",
             )
-            self.assertNotIn("GAR_STREAM_DISCOVERY_PEERS", service)
+            self.assertNotIn("EVV_STREAM_DISCOVERY_PEERS", service)
             self.assertNotIn("/etc/gar/gar-stream-tx.env", service)
             self.assertNotIn("192.0.2.10", service)
             self.assertIn(
-                "Environment=GAR_STREAM_METRICS_PATH=/run/gar/metrics/gar-stream-tx.json",
+                "Environment=EVV_STREAM_METRICS_PATH=/run/gar/metrics/gar-stream-tx.json",
                 service,
             )
             self.assertIn("Environment=GAR_CAMERA_WIDTH=2048", service)
             self.assertIn("Environment=GAR_CAMERA_HEIGHT=1536", service)
-            self.assertIn("Environment=GAR_CAMERA_TEST_PATTERN=1", service)
+            self.assertIn("Environment=EVV_CAMERA_TEST_PATTERN=1", service)
             manifest = json.loads(
                 (root / "artifacts/from-codespace/artifact.json").read_text(
                     encoding="utf-8"

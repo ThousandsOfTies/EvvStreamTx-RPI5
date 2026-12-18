@@ -8,5 +8,5 @@ if [[ -n "${GAR_TARGET:-}" && "$GAR_TARGET" != raspberry-pi-5 ]]; then
   exit 2
 fi
 export GAR_TARGET=raspberry-pi-5
-export GAR_TARGET_ARTIFACT_MANIFEST="${repo_root}/config/artifact.json"
+export EVV_TARGET_ARTIFACT_MANIFEST="${repo_root}/config/artifact.json"
 exec "${repo_root}/scripts/target/package.sh" "$@"

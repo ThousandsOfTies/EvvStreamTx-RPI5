@@ -138,7 +138,7 @@ connection、永続環境変数はここへ入れません。
 
 ## Runtime observation
 
-TXはruntimeで指定された`GAR_STREAM_METRICS_PATH`へatomic JSONを出力します。そこにはannounce、
+TXはruntimeで指定された`EVV_STREAM_METRICS_PATH`へatomic JSONを出力します。そこにはannounce、
 lease、実測送信FPS/frame count、`videorate`が実際にdropしたframe数、GStreamer latency query、menu、
 KY-040 event、healthを含めます。`configured_fps`は設定値であり実測FPSとは別です。artifact ID/hashは
 artifact storeが観測結果へ付与するため、アプリ環境変数に存在しない場合はnullです。
@@ -228,7 +228,7 @@ SourceとしてUDP 5601で自己広告します。GarStreamRxは検出したSour
 
 シミュレータ固有なのは `/dev/video0` を作る入力側だけです。実機では同じデバイスパスに
 USB UVC カメラを接続し、カメラ固有の caps と I/O mode を環境変数
-`GAR_CAMERA_CAPS` / `GAR_CAMERA_IO_MODE` で指定します。アプリとネットワーク経路は
+`EVV_CAMERA_CAPS` / `EVV_CAMERA_IO_MODE` で指定します。アプリとネットワーク経路は
 シミュレータ・実機で共通です。
 
 Panel は製品専用の電子部品タグを持たず、`evv-tools` の共通 Web Component
