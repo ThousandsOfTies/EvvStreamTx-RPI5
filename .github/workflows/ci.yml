@@ -62,6 +62,10 @@ jobs:
           # canonical binding at hardware/binding.json.
           mkdir -p hardware/bindings
           ln -s ../binding.json hardware/bindings/raspberry-pi-5.json
+          # The upstream GAR validator still opens this fixed path. Use the
+          # actual tools checkout so it can verify both the commit and contracts.
+          mkdir sources
+          ln -s ../repos/tools sources/gar-tools
           python _gar/.github/scripts/garstream-parent-validate.py \
             --gar-root _gar \
             --product-root . \
