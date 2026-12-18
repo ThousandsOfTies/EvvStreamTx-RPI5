@@ -109,13 +109,13 @@ GaplessAgentRuntime です。製品 branch で simulation build が必要な場�
 ## GarStream system topology
 
 GarStream の system topology は RX parent の
-`/path/to/GarStreamRx/gar-system.json` が所有します。TX/RX をまとめて操作する場合は
+`/path/to/EvvStreamRx-Lyra/gar-system.json` が所有します。TX/RX をまとめて操作する場合は
 次を使います。
 
 ```bash
-gar system build --file /path/to/GarStreamRx/gar-system.json --json
-gar system deploy --file /path/to/GarStreamRx/gar-system.json --json
-gar system start --file /path/to/GarStreamRx/gar-system.json --json
+gar system build --file /path/to/EvvStreamRx-Lyra/gar-system.json --json
+gar system deploy --file /path/to/EvvStreamRx-Lyra/gar-system.json --json
+gar system start --file /path/to/EvvStreamRx-Lyra/gar-system.json --json
 ```
 
 GAR が `/etc/gar/system/gar-stream-tx.env` へ注入する値は topology から得る runtime
@@ -184,7 +184,7 @@ git add -A
 git commit -m "Update product repo"
 git push
 
-cd path/to/GarStreamTx-RPI5
+cd path/to/EvvStreamTx-RPI5
 git add path/to/submodule
 git commit -m "Update product submodule pointer"
 git push
